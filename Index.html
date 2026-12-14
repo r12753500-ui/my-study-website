@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Study Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial;
+    background: #eaf2ff;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #244b8f;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
+select, button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    background: #244b8f;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 My Study Website</h1>
+<p>Welcome to your learning world!</p>
+
+<div class="box">
+
+<h2>Select Subject</h2>
+
+<select id="subject">
+<option value="">Choose Subject</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Mathematics</option>
+<option>Science</option>
+<option>Social Science</option>
+<option>Computer</option>
+<option>GK</option>
+</select>
+
+<h2>Select Chapter</h2>
+
+<select id="chapter">
+<option value="">Choose Chapter</option>
+<option>Chapter 1</option>
+<option>Chapter 2</option>
+<option>Chapter 3</option>
+<option>Chapter 4</option>
+<option>Chapter 5</option>
+</select>
+
+<button onclick="next()">Continue</button>
+
+</div>
+
+<<>
+
+function next() {
+
+    let subject = document.getElementById("subject").value;
+    let chapter = document.getElementById("chapter").value;
+
+    if(subject === "" || chapter === "") {
+        alert("Please select both subject and chapter!");
+        return;
+    }
+
+    document.querySelector(".box").innerHTML = `
+
+        <h2>🔐 Enter Password</h2>
+
+        <p>${subject} - ${chapter}</p>
+
+        <input type="password" id="password"
+        placeholder="Enter your password">
+
+        <button onclick="checkPassword()">
+        Unlock Notes
+        </button>
+
+    `;
+}
+
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+
+    if(password === "1234") {
+
+    document.querySelector(".box").innerHTML = `
+
+        <h2>📚 Your Science Notes</h2>
+
+        <img src="images/science1.jpg" width="100%">
+
+        <img src="images/science2.jpg" width="100%">
+
+        <img src="images/science3.jpg" width="100%">
+
+    `;
+
+}
